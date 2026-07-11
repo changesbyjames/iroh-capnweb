@@ -1,0 +1,63 @@
+name: Publish to JSR
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: voidzero-dev/setup-vp@v1
+        with:
+          node-version: "24"
+          cache: true
+
+      - name: Install dependencies
+        run: vp install --frozen-lockfile
+
+      - name: Install Rust target
+        run: rustup target add wasm32-unknown-unknown
+
+      - name: Install wasm-pack
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack@0.15.0
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: packages/browser/wasm -> ../../target
+
+      - name: Install Chromium
+        run: vp exec playwright install --with-deps chromium
+
+      - name: Check release
+        run: vp run ready
+
+      - name: Check release tag
+        run: node scripts/check-jsr-packages.mjs "${RELEASE_TAG}"
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+
+      - name: Publish core
+        run: vp exec jsr publish
+        working-directory: packages/shared
+
+      - name: Publish Node transport
+        run: vp exec jsr publish
+        working-directory: packages/node
+
+      - name: Publish browser transport
+        run: vp exec jsr publish
+        working-directory: packages/browser

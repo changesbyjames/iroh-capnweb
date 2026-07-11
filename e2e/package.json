@@ -1,0 +1,24 @@
+{
+  "name": "e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:node && npm run test:browser",
+    "test:browser": "vp test --run --config vitest.browser.config.ts",
+    "test:node": "vp test --run --config vitest.node.config.ts"
+  },
+  "dependencies": {
+    "@cbj/iroh-capnweb-js-browser": "0.1.0",
+    "@cbj/iroh-capnweb-js-node": "0.1.0",
+    "@number0/iroh": "1.0.0",
+    "capnweb": "^0.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "@vitest/browser-playwright": "4.1.10",
+    "playwright": "^1.55.0",
+    "typescript": "^6.0.3",
+    "vite-plus": "^0.2.4"
+  }
+}

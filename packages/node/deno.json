@@ -1,0 +1,13 @@
+{
+  "name": "@cbj/iroh-capnweb-js-node",
+  "version": "0.1.0",
+  "exports": "./src/index.ts",
+  "imports": {
+    "@cbj/iroh-capnweb-js-core": "jsr:@cbj/iroh-capnweb-js-core@^0.1.0",
+    "@number0/iroh": "npm:@number0/iroh@1.0.0",
+    "capnweb": "npm:capnweb@^0.10.0"
+  },
+  "publish": {
+    "include": ["src/**/*.ts", "README.md", "LICENSE", "LICENSE-APACHE", "LICENSE-MIT"]
+  }
+}

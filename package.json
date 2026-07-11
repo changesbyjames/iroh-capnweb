@@ -1,0 +1,41 @@
+{
+  "name": "iroh-capnweb",
+  "version": "0.1.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/changesbyjames/iroh-capnweb.git"
+  },
+  "workspaces": [
+    "packages/*",
+    "e2e"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "vp run -r build",
+    "check": "vp check",
+    "jsr:check": "node scripts/check-jsr-packages.mjs",
+    "ready": "vp run -r build && vp check && vp run jsr:check && vp run e2e#test",
+    "test": "vp run e2e#test",
+    "test:browser": "vp run e2e#test:browser",
+    "test:node": "vp run e2e#test:node"
+  },
+  "devDependencies": {
+    "jsr": "^0.14.3",
+    "vite-plus": "latest"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+    "vitest": "4.1.10"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "12.0.1",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
