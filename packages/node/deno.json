@@ -1,7 +1,7 @@
 {
   "name": "@cbj/iroh-capnweb-js-node",
   "version": "0.1.0",
-  "license": "MIT OR Apache-2.0",
+  "license": "MIT",
   "exports": "./src/index.ts",
   "imports": {
     "@cbj/iroh-capnweb-js-core": "jsr:@cbj/iroh-capnweb-js-core@^0.1.0",
