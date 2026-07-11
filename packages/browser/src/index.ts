@@ -15,6 +15,10 @@ import type { RpcTransport } from "capnweb";
 
 export * from "@cbj/iroh-capnweb-js-core";
 
+// JSR's npm declaration transform preserves identifier-based computed keys.
+const symbolDispose: typeof Symbol.dispose = Symbol.dispose;
+const symbolAsyncDispose: typeof Symbol.asyncDispose = Symbol.asyncDispose;
+
 /** Relay configuration used when creating a browser endpoint. */
 export type BrowserRelay = "default" | "staging" | { urls: readonly string[] };
 
@@ -139,7 +143,7 @@ export class IrohTransport implements RpcTransport {
     this.#connection.abort();
   }
 
-  [Symbol.dispose](): void {
+  [symbolDispose](): void {
     this.abort(new Error("Iroh transport disposed"));
   }
 }
@@ -189,7 +193,7 @@ export class IrohServer extends EventTarget implements AsyncDisposable {
     if (type === "connection" && callback !== null) this.#start();
   }
 
-  [Symbol.asyncDispose](): Promise<void> {
+  [symbolAsyncDispose](): Promise<void> {
     this.#disposal ??= this.#dispose();
     return this.#disposal;
   }
