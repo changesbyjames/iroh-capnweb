@@ -1,6 +1,6 @@
 {
   "name": "@cbj/iroh-capnweb-js-browser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Cap'n Web transport for Iroh in browsers via WebAssembly.",
   "keywords": [
@@ -34,7 +34,7 @@
     "check": "vp check"
   },
   "dependencies": {
-    "@cbj/iroh-capnweb-js-core": "0.1.0"
+    "@cbj/iroh-capnweb-js-core": "0.1.1"
   },
   "devDependencies": {
     "@types/node": "^25.6.2",
