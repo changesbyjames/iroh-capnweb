@@ -21,6 +21,9 @@ const MAX_MESSAGE_SIZE = 32 * 1024 * 1024;
 const CLOSE_ERROR_CODE = 1n;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder("utf-8", { fatal: true });
+// JSR's npm declaration transform preserves identifier-based computed keys.
+const symbolDispose: typeof Symbol.dispose = Symbol.dispose;
+const symbolAsyncDispose: typeof Symbol.asyncDispose = Symbol.asyncDispose;
 
 /** A Cap'n Web transport over one bidirectional stream of an Iroh connection. */
 export class IrohTransport implements RpcTransport {
@@ -86,7 +89,7 @@ export class IrohTransport implements RpcTransport {
     this.#fail(reason);
   }
 
-  [Symbol.dispose](): void {
+  [symbolDispose](): void {
     this.abort(new Error("Iroh transport disposed"));
   }
 
@@ -151,7 +154,7 @@ export class IrohServer extends EventTarget implements AsyncDisposable {
     if (type === "connection" && callback !== null) this.#start();
   }
 
-  [Symbol.asyncDispose](): Promise<void> {
+  [symbolAsyncDispose](): Promise<void> {
     this.#disposal ??= this.#dispose();
     return this.#disposal;
   }
