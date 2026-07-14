@@ -1,10 +1,10 @@
 {
   "name": "@cbj/iroh-capnweb-js-browser",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "exports": "./src/index.ts",
   "imports": {
-    "@cbj/iroh-capnweb-js-core": "jsr:@cbj/iroh-capnweb-js-core@^0.1.1",
+    "@cbj/iroh-capnweb-js-core": "jsr:@cbj/iroh-capnweb-js-core@^0.1.2",
     "capnweb": "npm:capnweb@^0.10.0"
   },
   "publish": {

@@ -1,6 +1,6 @@
 {
   "name": "e2e",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,8 +9,8 @@
     "test:node": "vp test --run --config vitest.node.config.ts"
   },
   "dependencies": {
-    "@cbj/iroh-capnweb-js-browser": "0.1.1",
-    "@cbj/iroh-capnweb-js-node": "0.1.1",
+    "@cbj/iroh-capnweb-js-browser": "0.1.2",
+    "@cbj/iroh-capnweb-js-node": "0.1.2",
     "@number0/iroh": "1.0.0",
     "capnweb": "^0.10.0"
   },
